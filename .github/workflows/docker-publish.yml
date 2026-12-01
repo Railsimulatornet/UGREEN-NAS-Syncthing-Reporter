@@ -384,5 +384,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "$title" --notes-file release-notes.md \
             "syncthing-reporter-DE_EN_v${VERSION}.zip" \
-            UGREEN_Syncthing_Reporter_Handbuch_DE-EN.pdf SHA256SUMS
+            UGREEN_Syncthing_Reporter_Handbuch_DE-EN.pdf
 

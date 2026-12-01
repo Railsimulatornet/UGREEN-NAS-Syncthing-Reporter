@@ -1,1 +1,1 @@
-Syncthing Reporter v2.2.3
+Syncthing Reporter v2.2.4

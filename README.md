@@ -100,14 +100,14 @@ Der UGOS-Projektname kann vom Ordnernamen abweichen. Verwende bei SSH-Aufrufen d
 
 | Tag | Bedeutung |
 | --- | --- |
-| `2.2.3` | Fester Release-Stand |
+| `2.2.4` | Fester Release-Stand |
 | `2.2` / `2` | Folgen neuen Releases ihrer Versionsreihe |
 | `latest` | Aktueller geprüfter Build |
-| `2.2.3-build.20261018.26.1` | Beispiel eines Wartungsbuilds mit Datum, Lauf- und Wiederholungsnummer |
+| `2.2.4-build.20261201.26.1` | Beispiel eines Wartungsbuilds mit Datum, Lauf- und Wiederholungsnummer |
 
 Der Image-Pfad bleibt `ghcr.io/railsimulatornet/ugreen-nas-syncthing-reporter`. Wöchentliche Wartungsbuilds aktualisieren `latest`, ohne feste Release-Tags zu überschreiben. Der Quellstand steht in `org.opencontainers.image.revision`. Vorhandene `sha-…`-Tags bleiben erhalten; neue werden nicht mehr erzeugt.
 
-Paketstand: **Reporter V2.2.3**, Builddatum **2026-10-18**. Eine neue `VERSION` kann beim Push auf `main` nach erfolgreichen Prüfungen einen GitHub-Release mit ZIP, DE/EN-Handbuch und Prüfsummen auslösen. Titel und Text kommen aus `.github/release-title.txt` und `.github/release-notes.md`. Geplante und manuelle Wartungsbuilds erstellen keinen neuen Release; bestehende Release-Dateien bleiben erhalten.
+Paketstand: **Reporter V2.2.4**, Builddatum **2026-12-01**. Eine neue `VERSION` kann beim Push auf `main` nach erfolgreichen Prüfungen einen GitHub-Release mit ZIP, DE/EN-Handbuch und Prüfsummen auslösen. Titel und Text kommen aus `.github/release-title.txt` und `.github/release-notes.md`. Geplante und manuelle Wartungsbuilds erstellen keinen neuen Release; bestehende Release-Dateien bleiben erhalten.
 
 #### Lokaler Build
 
@@ -122,7 +122,7 @@ docker compose -f docker-compose.local-build.yaml up -d
 Alternativ baut der Helfer zuerst das neue Reporter-Image und erstellt den Dienst erst nach erfolgreichem Build neu:
 
 ```bash
-sh scripts/rebuild_reporter_local.sh 2.2.3
+sh scripts/rebuild_reporter_local.sh 2.2.4
 ```
 
 Ohne Versionsargument verwendet er die Paketversion. Er funktioniert auch, wenn nur der Projektordner `syncthing` kopiert wurde. Bei einem fehlgeschlagenen Build bleibt der bisherige Container erhalten.
@@ -258,14 +258,14 @@ The UGOS project name may differ from the directory name. For SSH commands, use 
 
 | Tag | Meaning |
 | --- | --- |
-| `2.2.3` | Fixed release |
+| `2.2.4` | Fixed release |
 | `2.2` / `2` | Follow new releases in their version series |
 | `latest` | Current verified build |
-| `2.2.3-build.20261018.26.1` | Example maintenance build with date, run number and attempt number |
+| `2.2.4-build.20261201.26.1` | Example maintenance build with date, run number and attempt number |
 
 The image path remains `ghcr.io/railsimulatornet/ugreen-nas-syncthing-reporter`. Weekly maintenance builds update `latest` without overwriting fixed release tags. The source revision is recorded in `org.opencontainers.image.revision`. Existing `sha-…` tags are retained; new ones are no longer created.
 
-Package version: **Reporter V2.2.3**, build date **2026-10-18**. After successful checks, pushing a new `VERSION` to `main` can create a GitHub release with a ZIP, the DE/EN handbook and checksums. Its title and text come from `.github/release-title.txt` and `.github/release-notes.md`. Scheduled and manual maintenance builds do not create a new release; existing release files are preserved.
+Package version: **Reporter V2.2.4**, build date **2026-12-01**. After successful checks, pushing a new `VERSION` to `main` can create a GitHub release with a ZIP, the DE/EN handbook and checksums. Its title and text come from `.github/release-title.txt` and `.github/release-notes.md`. Scheduled and manual maintenance builds do not create a new release; existing release files are preserved.
 
 #### Local build
 
@@ -280,7 +280,7 @@ docker compose -f docker-compose.local-build.yaml up -d
 Alternatively, the helper builds the new reporter image first and recreates the service only after a successful build:
 
 ```bash
-sh scripts/rebuild_reporter_local.sh 2.2.3
+sh scripts/rebuild_reporter_local.sh 2.2.4
 ```
 
 Without a version argument, it uses the package version. It also works when only the `syncthing` project directory was copied. If the build fails, the existing container is preserved.

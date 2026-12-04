@@ -105,6 +105,8 @@ jobs:
           python3 .github/scripts/test_local_rebuild.py -v
           python3 .github/scripts/test_scan_identity.py -v
           python3 .github/scripts/test_source_identity.py -v
+          python3 -m pip install -r syncthing/syncthing_reporter_py/requirements.txt
+          python3 .github/scripts/test_report_outages.py -v
 
       - name: Prepare readable build metadata
         id: buildmeta

@@ -1,12 +1,14 @@
 import importlib.util
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
 
 SRC = Path(__file__).parents[2] / "syncthing/syncthing_reporter_py/report.py"
 spec = importlib.util.spec_from_file_location('syncthing_report_fixture', SRC)
 report = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(report)
+with TemporaryDirectory() as state, patch.dict('os.environ', {'STATE_DIR': state}):
+    spec.loader.exec_module(report)
 
 
 class ReportOutageTests(unittest.TestCase):

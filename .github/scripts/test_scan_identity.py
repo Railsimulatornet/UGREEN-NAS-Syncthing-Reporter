@@ -44,13 +44,14 @@ class ScanIdentityTests(unittest.TestCase):
         self.assertIn('needs: [build-scan, build-scan-publish]', job(self.workflow, 'publish'))
         self.assertIn('needs: [build-scan, build-scan-publish, publish]', job(self.workflow, 'release'))
 
-    def test_target_event_tests_only_trusted_base(self):
-        target = job(self.gate, 'test')
-        self.assertIn("github.event_name == 'pull_request_target'", target)
-        self.assertIn('ref: ${{ github.event.pull_request.base.sha }}', target)
-        self.assertIn('contents: read', target)
-        self.assertNotIn('contents: write', target)
+    def test_privileged_gate_uses_trusted_main_after_pr_checks(self):
+        gate = job(self.gate, 'merge')
+        self.assertIn("github.event_name == 'workflow_run'", gate)
+        self.assertIn("github.event.workflow_run.event == 'pull_request'", gate)
+        self.assertIn('ref: main', gate)
+        self.assertIn('persist-credentials: false', gate)
         self.assertNotIn('github.event.pull_request.head', self.gate)
+        self.assertNotIn('pull_request_target', self.gate)
         self.assertNotRegex(self.gate, re.compile(r'^  pull_request:', re.M))
 
     def test_candidate_code_is_isolated_from_privileged_events(self):

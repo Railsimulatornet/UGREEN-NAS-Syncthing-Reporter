@@ -1,7 +1,7 @@
 name: Dependabot gate regression tests
 
 # Candidate code is executed only in an unprivileged PR workflow, never in the
-# pull_request_target/workflow_run/scheduled workflow that can merge changes.
+# workflow triggered by completed checks or a schedule that can merge changes.
 on:
   pull_request:
     paths:
